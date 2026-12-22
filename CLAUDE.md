@@ -41,7 +41,10 @@ CSS files in `public/css/` (load order):
 | `components.css` | Reusable components: cards, CTA band, page hero, disclosures, callouts, forms, etc. |
 | `pages.css` | Page-specific exceptions only |
 
-`public/js/main.js` handles the mobile nav, the About career disclosures (open on desktop), return-to-top, and Contact/Referrers form validation and submission.
+`public/js/main.js` handles the mobile nav, the About career disclosures (open on desktop), return-to-top, Contact/Referrers form validation and submission, and a temporary site notice.
+
+- **Site notice**: a `<dialog>` shown once per browser session, styled by the "Notice dialog" section in `components.css`. It currently shows the holiday closure message and stops automatically on 5 January 2027. The comment above the block in `main.js` explains how to remove it.
+- **Form handler**: both forms post to a Google Apps Script bound to the submissions Sheet. `docs/form-app-script.gs` is a reference copy only, so editing it does not change the live form. When form fields change, the live script and Sheet columns need matching updates, and the script must be redeployed in Google as a new version of the existing deployment so the URL stays the same.
 
 ## Public Copy and Compliance
 
