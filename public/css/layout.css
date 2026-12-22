@@ -391,6 +391,14 @@ html {
   overflow: hidden;
 }
 
+.site-footer__wave-back {
+  fill: var(--color-primary-mid);
+}
+
+.site-footer__wave-front {
+  fill: var(--color-primary-dark);
+}
+
 .site-footer__wave svg {
   display: block;
   width: 100%;
