@@ -50,12 +50,12 @@
   });
 })();
 
-/* Phone number notice — some business cards were printed with an incorrect number.
-   Shows once per browser session and stops automatically after 3 February 2027.
-   To remove early, delete this block and the "Notice dialog" section in components.css. */
+/* Out of office notice — annual leave, 23 December 2026 to 4 January 2027.
+   Shows once per browser session and stops automatically on 5 January 2027 (Queensland time).
+   To remove, delete this block and the "Notice dialog" section in components.css. */
 (function () {
-  var END_DATE = new Date("2027-02-04T00:00:00+10:00");
-  var STORAGE_KEY = "nwcr-phone-notice-seen";
+  var END_DATE = new Date("2027-01-05T00:00:00+10:00");
+  var STORAGE_KEY = "nwcr-leave-notice-2026-seen";
 
   if (new Date() >= END_DATE || typeof HTMLDialogElement !== "function") {
     return;
@@ -76,19 +76,21 @@
 
   var dialog = document.createElement("dialog");
   dialog.className = "notice-dialog";
-  dialog.setAttribute("aria-labelledby", "phone-notice-title");
-  dialog.setAttribute("aria-describedby", "phone-notice-text");
+  dialog.setAttribute("aria-labelledby", "leave-notice-title");
+  dialog.setAttribute("aria-describedby", "leave-notice-text");
   dialog.setAttribute("tabindex", "-1");
   dialog.innerHTML =
     '<div class="notice-dialog__panel">' +
-    '<h2 id="phone-notice-title" class="notice-dialog__title">A note about my phone number</h2>' +
-    '<p id="phone-notice-text">Some of my earlier business cards were printed with an incorrect phone number. ' +
-    "The correct number is below. I&#8217;m sorry to anyone who tried to reach me on the wrong number, " +
-    "and I&#8217;d be glad to hear from you.</p>" +
-    '<p class="notice-dialog__phone-row">' +
-    '<img src="public/icons/phone-green.svg" alt="" width="35" height="35" aria-hidden="true">' +
-    '<a class="notice-dialog__phone" href="tel:+61493007436">0493 007 436</a>' +
-    "</p>" +
+    '<h2 id="leave-notice-title" class="notice-dialog__title">Holiday Closure</h2>' +
+    '<div id="leave-notice-text">' +
+    "<p>I am on leave from Wednesday 23 December, returning Tuesday 5 January. " +
+    "I will have very limited access to my phone and emails during this time.</p>" +
+    "<p>You&#8217;re welcome to send an enquiry or referral while I&#8217;m away, " +
+    "and I will endeavour to make contact as soon as possible on my return.</p>" +
+    "<p>If you need medical advice while I&#8217;m away, please contact your GP or treating team. " +
+    "In an emergency, call 000.</p>" +
+    "<p>Megan</p>" +
+    "</div>" +
     '<button type="button" class="btn btn--primary notice-dialog__close">Close</button>' +
     "</div>";
   document.body.appendChild(dialog);

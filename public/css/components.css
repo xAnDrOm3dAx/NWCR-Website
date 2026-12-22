@@ -353,23 +353,6 @@ p+.callout {
   margin-bottom: var(--space-lg);
 }
 
-.notice-dialog__phone-row {
-  display: flex;
-  align-items: center;
-  gap: var(--space-sm);
-  margin-top: var(--space-lg);
-}
-
-.notice-dialog__phone-row img {
-  flex-shrink: 0;
-}
-
-.notice-dialog__phone {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
-}
-
 .notice-dialog__close {
   margin-top: var(--space-lg);
 }
